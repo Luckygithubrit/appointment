@@ -6,7 +6,7 @@
 body { font-family: Arial; text-align: center; margin: 50px; }
 input, select { padding: 10px; margin: 5px; font-size: 16px; }
 button { padding: 10px 20px; font-size: 16px; margin-top: 10px; }
-#confirmation { margin-top: 20px; font-weight: bold; }
+#confirmation { margin-top: 20px; font-weight: bold; color: green; }
 </style>
 </head>
 <body>
@@ -30,7 +30,7 @@ button { padding: 10px 20px; font-size: 16px; margin-top: 10px; }
 <div id="confirmation"></div>
 
 <script>
-async function bookAppointment() {
+function bookAppointment() {
     const name = document.getElementById('name').value;
     const email = document.getElementById('email').value;
     const date = document.getElementById('date').value;
@@ -41,20 +41,26 @@ async function bookAppointment() {
         return;
     }
 
-    // AI confirmation message
-    const prompt = `Generate a friendly appointment confirmation message for ${name} on ${date} at ${time}.`;
+    // Simulate AI-like dynamic confirmation
+    const aiResponses = [
+        "Looking forward to seeing you!",
+        "Thanks for booking, we’ll see you then!",
+        "Your appointment is all set, have a great day!",
+        "We are excited to meet you at your scheduled time!",
+        "Appointment confirmed! See you soon!"
+    ];
 
-    // Using HuggingFace API for demo AI
-    const response = await fetch("https://api-inference.huggingface.co/models/gpt2", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ inputs: prompt })
-    });
+    const randomResponse = aiResponses[Math.floor(Math.random() * aiResponses.length)];
 
-    const data = await response.json();
-    const message = data[0]?.generated_text || `Appointment confirmed for ${name} on ${date} at ${time}.`;
+    const confirmationMessage = `Hi ${name}! Your appointment is confirmed for ${date} at ${time}. ${randomResponse}`;
 
-    document.getElementById('confirmation').innerText = message;
+    document.getElementById('confirmation').innerText = confirmationMessage;
+
+    // Optional: reset form
+    document.getElementById('name').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('date').value = '';
+    document.getElementById('time').value = '';
 }
 </script>
 
